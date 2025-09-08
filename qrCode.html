@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UPI QR Code Generator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background: #6e6a6a;
+            padding: 30px;
+        }
+
+        form {
+            margin-top: 20px;
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            display: inline-block;
+        }
+
+        input,
+        button {
+            padding: 10px;
+            margin: 10px;
+            width: 250px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        button {
+            background: #0984e3;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #d34631;
+        }
+        .X1{
+            align-items: center;
+            font-family: monospace;
+        }
+
+        .contact {
+            cursor: pointer;
+            font-size: 14px;
+            color: blue;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>UPI Payment QR Generator</h2>
+
+    <form action="/generate" method="POST">
+        <input type="text" name="upiId" placeholder="Enter UPI ID (e.g. name@upi)" required><br>
+        <input type="text" name="name" placeholder="Enter Your Name" required><br>
+        <input type="number" name="amount" placeholder="Enter Amount (INR)" required><br>
+        <h3 class="X1">Scan this QR with any UPI App:</h3>
+        <button type="submit">Generate QR</button>
+    </form>
+
+    <div id="qrcode">
+
+    </div>
+
+    <p>
+        <a href="contactUs.html" target="_blank" class="contact">Contact Us</a>
+    </p>
+</body>
+
+</html>

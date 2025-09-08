@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #6e6a6a;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .contact-container {
+      background: #fff;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      width: 400px;
+    }
+    h2 {
+      text-align: center;
+      color: #333;
+    }
+    input, textarea, button, select {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+    }
+    textarea {
+      resize: vertical; 
+      box-sizing: border-box;
+    }
+    button {
+      background: #0984e3;
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover {
+      background: #d34631;
+    }
+    .file-drop {
+      border: 2px dashed #aaa;
+      border-radius: 6px;
+      padding: 15px;
+      text-align: center;
+      color: #555;
+      cursor: pointer;
+      margin: 8px 0;
+    }
+    .file-drop.dragover {
+      border-color: #0984e3;
+      background: #f0f8ff;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="contact-container">
+    <h2>Contact Us</h2>
+    <form id="contactForm">
+      <input type="text" name="first_name" placeholder="First Name" required>
+      <input type="text" name="last_name" placeholder="Last Name" required>
+      <input type="email" name="email" placeholder="Your Email" required>
+      <input type="text" name="upi" placeholder="Your UPI ID (optional)">
+      <select name="issue_type" required>
+        <option value="">-- Select Issue Type --</option>
+        <option value="Payment">Payment</option>
+        <option value="Login">Login</option>
+        <option value="Technical">Technical</option>
+        <option value="Other">Other</option>
+      </select>
+      <textarea name="issue" rows="5" placeholder="Describe your issue..." required></textarea>
+
+      <div class="file-drop" id="fileDrop">Drag & drop a file here or click to upload</div>
+      <input type="file" name="my_file" id="fileInput" style="display:none;">
+
+      <button type="submit">Submit</button>
+    </form>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script>
+    (function(){
+      emailjs.init({
+        publicKey: "Your Publickey id "//Your Public Id
+      });
+    })();
+
+    const fileDrop = document.getElementById("fileDrop");
+    const fileInput = document.getElementById("fileInput");
+
+    fileDrop.addEventListener("click", () => fileInput.click());
+
+    fileDrop.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      fileDrop.classList.add("dragover");
+    });
+
+    fileDrop.addEventListener("dragleave", () => {
+      fileDrop.classList.remove("dragover");
+    });
+
+    fileDrop.addEventListener("drop", (e) => {
+      e.preventDefault();
+      fileDrop.classList.remove("dragover");
+      fileInput.files = e.dataTransfer.files;
+      fileDrop.textContent = "File: " + fileInput.files[0].name;
+    });
+
+    fileInput.addEventListener("change", () => {
+      if (fileInput.files.length > 0) {
+        fileDrop.textContent = "File: " + fileInput.files[0].name;
+      }
+    });
+
+    // Send Email
+    document.getElementById("contactForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      emailjs.sendForm("Your Service id", "Your TemplateId", this)//service and template id should be replaced .....
+        .then(() => {
+          alert("✅ Message sent successfully!");
+          document.getElementById("contactForm").reset();
+          fileDrop.textContent = "Drag & drop a file here or click to upload";
+        }, (error) => {
+          alert("❌ Failed to send message.\n" + JSON.stringify(error));
+        });
+    });
+  </script>
+
+</body>
+</html>
